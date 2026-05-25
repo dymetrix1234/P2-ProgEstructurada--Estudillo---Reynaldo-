@@ -143,9 +143,40 @@ def calcular_rmse(predicciones, reales):
 # ==========================================
 # 4. PROGRAMA PRINCIPAL (PUNTO DE ENTRADA)
 # ==========================================
-if __name__ == "__main__":
- print("=== INICIANDO SIMULADOR DE AGENTES DE IA ===")
- # TODO: Invocar las funciones, orquestar el flujo y mostrar reportes ordenados.
+if __name__ == "__mai__":
+    print("=== INICIANDO SIMULADOR DE AGENTES DE IA ===\n")
+    
+    obtener_info_sistema()
+    
+    # Simulación de datos
+    loss_vals, latencias_vals, preds, reals = simular_metricas_entrenamiento(MAX_EPOCHS)
+    
+    # Condicional para forzar salida limpia si el último loss es crítico
+    if len(loss_vals) > 0:
+        ultimo_loss = loss_vals[-1]
+        if ultimo_loss > UMBRAL_ERROR_CRITICO:
+            print(f"¡ALERTA! El último loss ({ultimo_loss:.4f}) superó el umbral crítico ({UMBRAL_ERROR_CRITICO}).")
+            print("Abortando proceso por seguridad...")
+            # 4ta llamada a sys: sys.exit para forzar salida limpia sin lanzar excepciones
+            sys.exit(1) 
+    
+    # Análisis estadístico
+    media, stdev, mediana_lat = analizar_rendimiento(loss_vals, latencias_vals)
+    print("--- Resultados del Análisis Estadístico ---")
+    print(f"Media de Loss: {media:.4f}")
+    print(f"Desviación Estándar de Loss (Estabilidad): {stdev:.4f}")
+    print(f"Mediana de Latencia: {mediana_lat:.4f} ms\n")
+    
+    # Cálculo RMSE
+    if len(preds) > 0:
+        rmse_final = calcular_rmse(preds, reals)
+        # 4ta llamada math (extra para el requisito): Redondeo hacia arriba
+        rmse_redondeado = math.ceil(rmse_final)
+        print("--- Métricas de Error ---")
+        print(f"RMSE Calculado: {rmse_final:.4f}")
+        print(f"RMSE Penalizado (Redondeo arriba de los epochs de error): {rmse_redondeado}\n")
+    
+    print("=== SIMULACIÓN FINALIZADA CON ÉXITO ===")
 # ==========================================
 # 5. Cuestionario
 # ==========================================
