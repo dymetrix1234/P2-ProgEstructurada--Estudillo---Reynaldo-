@@ -143,7 +143,7 @@ def calcular_rmse(predicciones, reales):
 # ==========================================
 # 4. PROGRAMA PRINCIPAL (PUNTO DE ENTRADA)
 # ==========================================
-if __name__ == "__mai__":
+if __name__ == "__main__":
     print("=== INICIANDO SIMULADOR DE AGENTES DE IA ===\n")
     
     obtener_info_sistema()
@@ -184,27 +184,49 @@ if __name__ == "__mai__":
 1. Uso de Objetos y Métodos: En tu código, al usar datetime.datetime.now(),
 ¿cuál es el objeto/clase y cuál es el método que estás llamando? Explica
 cómo se relaciona esto con el concepto de biblioteca externa.
+
+Respuesta: 
+En `datetime.datetime.now()`, el primer `datetime` es el módulo (biblioteca), el segundo `datetime` es la clase, y `now()` es el método de esa clase. Esto se relaciona con las bibliotecas externas porque estas agrupan clases y funciones complejas (como leer el reloj del procesador) que podemos instanciar y usar directamente en nuestro script sin tener que programar su funcionamiento interno desde cero.
 """
+
 """
 2. Diferenciación Técnica: ¿Qué diferencia existe en la sintaxis de tu código
 al importar un módulo completo (ej: import math) versus importar un método
 específico (ej: from math import sqrt) al momento de invocar sus funciones?
+
+Respuesta: 
+Al usar `import math`, se importa el espacio de nombres completo, por lo que para usar una función debemos precederla con el nombre del módulo (ej. `math.sqrt()`). En cambio, si usamos `from math import sqrt`, la función se incorpora directamente a nuestro entorno local, permitiéndonos llamarla simplemente como `sqrt()`, sin el prefijo `math.`.
 """
+
 """
 3. Flujo y Lógica: Describe brevemente la secuencia lógica de pasos que
 implementaste para conectar los datos generados por tu función de
 simulación con la función que calcula el error (RMSE).
+
+Respuesta: 
+1. La función `simular_metricas_entrenamiento` inicializa dos listas vacías (`predicciones` y `reales`).
+2. Durante el ciclo `for`, en cada iteración exitosa, se generan valores aleatorios usando `rd.uniform()` que simulan los datos y se agregan (append) a dichas listas.
+3. La función retorna esas listas hacia el bloque principal (`__main__`).
+4. Las listas devueltas se guardan en las variables `preds` y `reals`, las cuales se pasan como argumentos exactos al invocar la función `calcular_rmse(preds, reals)`.
 """
+
 """
 4. Mapeo de Tipos de Datos: Identifica al menos dos tipos de datos
 complejos (colecciones) que utilizaste para organizar los resultados de tus
 análisis y justifica por qué elegiste esa estructura en lugar de variables
 simples.
+
+Respuesta: 
+1. Listas (ej. `lista_loss`, `predicciones`): Elegidas porque son colecciones mutables y ordenadas, lo que permite almacenar dinámicamente un número variable de datos en cada epoch usando `.append()`, e iterarlos por índice posteriormente.
+2. Cadenas de texto estructuradas (Strings) dentro de una lista (ej. `eventos_log`): Agrupan el pool de eventos. Es preferible iterar y extraer datos de una lista de eventos que crear múltiples condicionales y variables de texto individuales.
 """
+
 """
 5. Autoevaluación de Abstracción: Al utilizar las funciones de la biblioteca
 statistics, ¿tuviste que programar la fórmula matemática matemática de la
 desviación estándar? Relaciona esto con el concepto de Abstracción visto
 en clase.
-"""
 
+Respuesta: 
+No fue necesario programar la fórmula matemática (calcular la media, restar a cada elemento, elevar al cuadrado, sumar y dividir). Esto ejemplifica el concepto de Abstracción: ocultar los detalles complejos de la implementación interna y exponer únicamente una interfaz sencilla de usar (la función `st.stdev()`). Así nos enfocamos en "qué" hace el código en lugar de "cómo" lo hace internamente.
+"""
